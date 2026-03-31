@@ -1,0 +1,37 @@
+﻿# Dossiers Visual Studio
+.vs/
+.vscode/
+
+# Build
+bin/
+obj/
+
+# Fichiers utilisateur
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Fichiers temporaires
+*.tmp
+*.temp
+
+# Packages
+node_modules/
+
+# Config sensibles
+appsettings.Development.json
+appsettings.Local.json
+
+# IIS Express
+*.vspscc
+*.vssscc
+*.pidb
+*.svclog
+
+# OS files
+.DS_Store
+Thumbs.db

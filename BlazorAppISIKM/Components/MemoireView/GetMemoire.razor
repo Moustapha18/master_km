@@ -1,0 +1,64 @@
+﻿@page "/memoire"
+@using BlazorAppISIKM.Models
+
+
+
+
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject BlazorAppISIKM.Service.IMemoireService MemoireService
+
+
+<h1>Liste des Memoires</h1>
+
+
+@if (memoireList == null)
+{
+    <p><em>Chargement...</em></p>
+}
+else
+{
+    <table class='table'>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Libelle</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var memoire in memoireList)
+            {
+                <tr>
+                    <td>@memoire.IdM</td>
+                    <td>@memoire.LibelleM</td>
+                    <td>@memoire.DescriptionM</td>
+                    <td>
+                        <a href='/edit-memoire/@memoire.IdM'>Modifier</a>  |
+                        <a href='/delete-memoire/@memoire.IdM'>Supprimer</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<button class="btn btn-primary" @onclick ="OpenAddActorModal">Nouveau Memoire</button>
+
+
+@code {
+    private IEnumerable<BlazorAppISIKM.Models.Memoire> memoireList;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Load the actors when the component is ini7alized
+        memoireList = MemoireService.GetAllMemoires();
+    }
+
+
+    private void OpenAddActorModal()
+    {
+        Navigation.NavigateTo("/add-memoire");
+    }
+}
